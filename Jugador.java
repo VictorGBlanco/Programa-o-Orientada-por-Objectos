@@ -1,0 +1,54 @@
+import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+
+/**
+ * Write a description of class Jogador here.
+ * 
+ * @author (your name) 
+ * @version (a version number or a date)
+ */
+
+// Personaje controlado por un jugador con el teclado
+public class Jugador extends Entidade {
+
+    // Teclas de este jugador (privadas: solo se usan dentro de esta clase)
+    private String teclaIzquierda;
+    private String teclaDerecha;
+    private String teclaSaltar;
+
+    // Constructor: recibe las teclas y el color del personaje
+    public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar, Color color) {
+        this.teclaIzquierda = teclaIzquierda;
+        this.teclaDerecha = teclaDerecha;
+        this.teclaSaltar = teclaSaltar;
+
+        // De momento es un rectángulo de color (luego se cambia por una imagen)
+        GreenfootImage imagen = new GreenfootImage(30, 50);
+        imagen.setColor(color);
+        imagen.fill();
+        setImage(imagen);
+    }
+
+    // Se ejecuta una vez por frame
+    public void act() {
+        moverseALosLados();
+        saltar();
+        aplicarGravedad();
+    }
+
+    // Mueve al personaje a izquierda o derecha según la tecla pulsada
+    private void moverseALosLados() {
+        if (Greenfoot.isKeyDown(teclaIzquierda)) {
+            setLocation(getX() - 3, getY());
+        }
+        if (Greenfoot.isKeyDown(teclaDerecha)) {
+            setLocation(getX() + 3, getY());
+        }
+    }
+
+    // Salta solo si está apoyado en el suelo (así no se puede saltar en el aire)
+    private void saltar() {
+        if (estaEnElSuelo() && Greenfoot.isKeyDown(teclaSaltar)) {
+            velocidadVertical = -15;   // negativo = hacia arriba
+        }
+    }
+}
