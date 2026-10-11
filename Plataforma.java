@@ -16,12 +16,8 @@
 //        setImage(imagen);
 //    }
 //}
-//import greenfoot.*;
-
-///**
-// * Clase Plataforma
-// * Representa el suelo y las plataformas del juego.
-// */
+import greenfoot.*;
+//* Representa el suelo y las plataformas del juego.
 public class Plataforma extends Actor {
 
     // Constructor de la plataforma
