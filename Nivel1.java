@@ -11,6 +11,15 @@ public class Nivel1 extends World {
     public Nivel1() {
         // Crea un mundo de 800x600 píxeles
         super(800, 600, 1);
+    
+        // Cargar la imagen de la selva
+        GreenfootImage fondo = new GreenfootImage("fondo.png");
+
+        // Ajustar la imagen al tamaño del escenario
+        fondo.scale(getWidth(), getHeight());
+
+        // Establecer el fondo
+        setBackground(fondo);
         
         // Preparamos el nivel con las plataformas y los jugadores
         prepararNivel();
