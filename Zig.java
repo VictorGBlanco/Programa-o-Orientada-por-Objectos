@@ -10,5 +10,6 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 public class Zig extends Jugador {
     public Zig() {
         super("a", "d", "w", Color.BLUE);
+        setImage("azul_57x70.png"); //imagen del personaje azul
     }
 }
