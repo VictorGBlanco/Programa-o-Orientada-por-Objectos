@@ -48,7 +48,7 @@ public class Jugador extends Entidade {
     // Salta solo si está apoyado en el suelo (así no se puede saltar en el aire)
     private void saltar() {
         if (estaEnElSuelo() && Greenfoot.isKeyDown(teclaSaltar)) {
-            velocidadVertical = -15;   // negativo = hacia arriba
+            velocidadVertical = -20;   // negativo = hacia arriba
         }
     }
 }
