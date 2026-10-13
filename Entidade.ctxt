@@ -1,0 +1,9 @@
+#BlueJ class context
+comment0.target=Entidade
+comment1.params=
+comment1.target=boolean\ estaEnElSuelo()
+comment2.params=
+comment2.target=boolean\ tocaTecho()
+comment3.params=
+comment3.target=void\ aplicarGravedad()
+numComments=4

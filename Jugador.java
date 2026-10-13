@@ -1,9 +1,9 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Jogador here.
+ * Write a description of class Entidade here.
  * 
- * @author (your name) 
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
  * @version (a version number or a date)
  */
 
