@@ -10,5 +10,6 @@ import greenfoot.*;
 public class Zag extends Jugador {
     public Zag() {
         super("left", "right", "up", Color.RED);
+        setImage("rojo_50x70.png"); //imagem del presonaje rojo
     }
 }

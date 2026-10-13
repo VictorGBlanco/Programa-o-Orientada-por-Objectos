@@ -14,6 +14,7 @@ public class Jugador extends Entidade {
     private String teclaIzquierda;
     private String teclaDerecha;
     private String teclaSaltar;
+    private boolean mirandoDerecha = true;
 
     // Constructor: recibe las teclas y el color del personaje
     public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar, Color color) {
@@ -39,16 +40,24 @@ public class Jugador extends Entidade {
     private void moverseALosLados() {
         if (Greenfoot.isKeyDown(teclaIzquierda)) {
             setLocation(getX() - 3, getY());
+            if (mirandoDerecha) {
+                getImage().mirrorHorizontally();
+                mirandoDerecha = false;
+            }
         }
         if (Greenfoot.isKeyDown(teclaDerecha)) {
             setLocation(getX() + 3, getY());
+            if (!mirandoDerecha) {
+                getImage().mirrorHorizontally();
+                mirandoDerecha = true;
+            }
         }
     }
 
     // Salta solo si está apoyado en el suelo (así no se puede saltar en el aire)
     private void saltar() {
         if (estaEnElSuelo() && Greenfoot.isKeyDown(teclaSaltar)) {
-            velocidadVertical = -15;   // negativo = hacia arriba
+            velocidadVertical = -20;   // negativo = hacia arriba
         }
     }
 }
