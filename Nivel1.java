@@ -39,12 +39,25 @@ public class Nivel1 extends World {
 
         Plataforma plat3 = new Plataforma(150, 20);
         addObject(plat3, 400, 280);
+        
+        Plataforma platMov1 = new PlataformaMovil(150,20);
+        addObject(platMov1, 100, 280);
+        
+        Plataforma platMov2 = new PlataformaMovil(150,20);
+        addObject(platMov2, 600, 280);
+        
+        // Añadimos enemigos
+        Inimigo fantasma1 = new Fantasma();
+        addObject(fantasma1, 140, 390);
+        
+        Inimigo fantasma2 = new Fantasma();
+        addObject(fantasma2, 540, 390);
 
         // 3. Añadimos a Zig y Zag en el suelo para que empiecen a jugar
         Zig zig = new Zig();
-        addObject(zig, 150, 500); // Aparece a la izquierda
+        addObject(zig, 150, 535); // Aparece a la izquierda
 
         Zag zag = new Zag();
-        addObject(zag, 650, 500); // Aparece a la derecha
+        addObject(zag, 650, 535); // Aparece a la derecha
     }
 }
