@@ -64,7 +64,7 @@ public class Nivel1 extends World {
         addObject(new Moneda(), 400, 250);
         
         // Llave en la plataforma central alta
-        addObject(new Llave(), 400, 235);
+        addObject(new Llave(), 700, 235);
         
         // Estrella
         addObject(new Estrella(), 100, 240);

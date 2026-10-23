@@ -8,7 +8,7 @@ public class Fantasma extends Inimigo {
         
         // Cargamos la imagen de tu fantasma y la escalamos para que no mida 1280px
         GreenfootImage imagenFantasma = new GreenfootImage("fantasma.png");
-        imagenFantasma.scale(50, 50); // Cambia el tamaño si lo ves muy grande o pequeño
+        imagenFantasma.scale(100, 100); // Cambia el tamaño si lo ves muy grande o pequeño
         setImage(imagenFantasma);
     }
 

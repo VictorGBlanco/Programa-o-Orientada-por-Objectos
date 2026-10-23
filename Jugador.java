@@ -78,11 +78,11 @@ public class Jugador extends Entidade {
         tiempoInvulnerable = 90;   // unos 2 segundos de invulnerabilidad
 
         // Sin vidas: se acaba la partida
+        // Sin vidas: se acaba la partida y saltamos a la nueva pantalla
         if (vidas <= 0) {
-            getWorld().showText("GAME OVER", 400, 300);
-            Greenfoot.stop();
-        }
+            Greenfoot.setWorld(new GameOver()); // <-- ¡Esto cambia! Cambia de pantalla
     }
+}
         // Parpadeo y cuenta atrás de la invulnerabilidad
     private void gestionarInvulnerabilidad() {
         if (tiempoInvulnerable > 0) {
