@@ -21,12 +21,15 @@ public class Jugador extends Entidade {
     private int monedas = 0;
     private int estrellas = 0;
     private boolean tieneLlave = false;
+    private String teclaDisparar;
+    private int tiempoRecarga = 0;   // frames hasta poder volver a disparar
 
     // Constructor: recibe las teclas y el color del personaje
-    public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar, Color color) {
+    public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar,String teclaDisparar, Color color) {
         this.teclaIzquierda = teclaIzquierda;
         this.teclaDerecha = teclaDerecha;
         this.teclaSaltar = teclaSaltar;
+        this.teclaDisparar = teclaDisparar;
 
         // De momento es un rectángulo de color (luego se cambia por una imagen)
         GreenfootImage imagen = new GreenfootImage(30, 50);
@@ -41,6 +44,7 @@ public class Jugador extends Entidade {
         saltar();
         aplicarGravedad();
         gestionarInvulnerabilidad();
+        disparar();
     }
 
     // Mueve al personaje a izquierda o derecha según la tecla pulsada
@@ -112,10 +116,24 @@ public class Jugador extends Entidade {
         tieneLlave = true;
         System.out.println("¡Llave conseguida!");
     }
+    
+        // Lanza un proyectil hacia donde mira el personaje (con tiempo de recarga)
+    private void disparar() {
+        if (tiempoRecarga > 0) {
+            tiempoRecarga--;
+        }
+        if (tiempoRecarga == 0 && Greenfoot.isKeyDown(teclaDisparar)) {
+            int direccion = mirandoDerecha ? 1 : -1;
+            getWorld().addObject(new Proyectil(direccion), getX() + direccion * 30, getY());
+            tiempoRecarga = 30;   // algo menos de un segundo entre disparos
+        }
+    }
 
     // Getters: los usaremos luego para el marcador y para abrir la puerta
     public int getMonedas() { return monedas; }
     public int getEstrellas() { return estrellas; }
     public boolean getTieneLlave() { return tieneLlave; }
     public int getVidas() { return vidas; }
+    
+    
 }

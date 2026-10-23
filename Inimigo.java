@@ -4,6 +4,7 @@ public class Inimigo extends Entidade {
     protected int velocidad = 2;
     private int limitePatrulla = 150; // Píxeles que camina a un lado antes de dar la vuelta
     private int xInicial;   // dónde empieza el enemigo
+    protected int vidas = 2;   // impactos que aguanta antes de morir
     
     public Inimigo() {
         // Constructor por defecto del enemigo
@@ -45,4 +46,12 @@ public class Inimigo extends Entidade {
             
                     }
     }
+    // Lo llama el Proyectil cuando acierta al enemigo
+    public void recibirImpacto() {
+        vidas--;
+        if (vidas <= 0) {
+            getWorld().removeObject(this);
+        }
+    }
+    
 }
