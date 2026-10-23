@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=PlataformaMovil
+comment1.params=ancho\ alto
+comment1.target=PlataformaMovil(int,\ int)
+comment2.params=
+comment2.target=void\ act()
+numComments=3

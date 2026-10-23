@@ -2,9 +2,9 @@ import greenfoot.*;
 
 public class Inimigo extends Entidade {
     protected int velocidad = 2;
-    private int distanciaRecorrida = 0;
     private int limitePatrulla = 150; // Píxeles que camina a un lado antes de dar la vuelta
-
+    private int xInicial;   // dónde empieza el enemigo
+    
     public Inimigo() {
         // Constructor por defecto del enemigo
 
@@ -15,15 +15,21 @@ public class Inimigo extends Entidade {
         atacarJugador();
     }
 
-    // Método para que el enemigo se mueva de izquierda a derecha de forma autónoma
+    // Greenfoot lo llama automáticamente cuando el actor entra al mundo
+    @Override
+    public void addedToWorld(World mundo) {
+        xInicial = getX();
+    }
+
+    // Patrulla entre xInicial y xInicial + limitePatrulla
     private void patrullar() {
         move(velocidad);
-        distanciaRecorrida += Math.abs(velocidad);
-        
-        // Si alcanza el límite de distancia, invierte su dirección
-        if (distanciaRecorrida >= limitePatrulla) {
-            velocidad = -velocidad;
-            distanciaRecorrida = 0;
+
+        if (getX() >= xInicial + limitePatrulla) {
+            velocidad = -Math.abs(velocidad);   // da la vuelta hacia la izquierda
+        }
+        if (getX() <= xInicial) {
+            velocidad = Math.abs(velocidad);    // da la vuelta hacia la derecha
         }
     }
 
@@ -37,9 +43,6 @@ public class Inimigo extends Entidade {
             // Llama al método de recibir daño que tiene el jugador
             jugador.recibirDano();
             
-            // Empuja al enemigo un poco hacia atrás para evitar que le quite 
-            // todas las vidas de golpe en un solo fotograma
-            setLocation(getX() - (velocidad * 15), getY());
-        }
+                    }
     }
 }

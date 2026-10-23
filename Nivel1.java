@@ -7,6 +7,9 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @version (a version number or a date)
  */
 public class Nivel1 extends World {
+    
+    private Zig zig;
+    private Zag zag;
 
     public Nivel1() {
         // Crea un mundo de 800x600 píxeles
@@ -52,12 +55,42 @@ public class Nivel1 extends World {
         
         Inimigo fantasma2 = new Fantasma();
         addObject(fantasma2, 540, 390);
-
-        // 3. Añadimos a Zig y Zag en el suelo para que empiecen a jugar
-        Zig zig = new Zig();
+        
+        // Monedas sobre las plataformas
+        addObject(new Moneda(), 160, 390);
+        addObject(new Moneda(), 240, 390);
+        addObject(new Moneda(), 560, 390);
+        addObject(new Moneda(), 640, 390);
+        addObject(new Moneda(), 400, 250);
+        
+        // Llave en la plataforma central alta
+        addObject(new Llave(), 400, 235);
+        
+        // Estrella
+        addObject(new Estrella(), 100, 240);
+        
+        // Puerta de salida en el suelo, a la derecha
+        addObject(new Puerta(), 750, 520);
+        
+        // Añadimos a Zig y Zag en el suelo para que empiecen a jugar
+        zig = new Zig();
         addObject(zig, 150, 535); // Aparece a la izquierda
 
-        Zag zag = new Zag();
+        zag = new Zag();
         addObject(zag, 650, 535); // Aparece a la derecha
+    }
+    
+    // Se ejecuta una vez por frame
+    public void act() {
+        actualizarMarcador();
+    }
+
+    // Muestra vidas, monedas y llave de cada jugador arriba en pantalla
+    private void actualizarMarcador() {
+        showText("ZIG  Vidas: " + zig.getVidas() + "  Monedas: " + zig.getMonedas()
+                 + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 20);
+
+        showText("ZAG  Vidas: " + zag.getVidas() + "  Monedas: " + zag.getMonedas()
+                 + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 20);
     }
 }

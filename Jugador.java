@@ -17,6 +17,10 @@ public class Jugador extends Entidade {
     private String teclaSaltar;
     private boolean mirandoDerecha = true;
     private int vidas = 3;
+    private int tiempoInvulnerable = 0;   // frames que le quedan sin poder recibir daño
+    private int monedas = 0;
+    private int estrellas = 0;
+    private boolean tieneLlave = false;
 
     // Constructor: recibe las teclas y el color del personaje
     public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar, Color color) {
@@ -36,6 +40,7 @@ public class Jugador extends Entidade {
         moverseALosLados();
         saltar();
         aplicarGravedad();
+        gestionarInvulnerabilidad();
     }
 
     // Mueve al personaje a izquierda o derecha según la tecla pulsada
@@ -64,9 +69,53 @@ public class Jugador extends Entidade {
     }
     
     public void recibirDano() {
-    vidas--; // Esto resta 1 vida al jugador
+        // Si acaba de recibir un golpe, ignoramos este
+        if (tiempoInvulnerable > 0) {
+            return;
+        }
 
-    // Un pequeño mensaje en consola para comprobar que funciona cuando choques
-    System.out.println("¡Me han dado! Vidas restantes: " + vidas); 
-}
+        vidas--;
+        tiempoInvulnerable = 90;   // unos 2 segundos de invulnerabilidad
+
+        // Sin vidas: se acaba la partida
+        if (vidas <= 0) {
+            getWorld().showText("GAME OVER", 400, 300);
+            Greenfoot.stop();
+        }
+    }
+        // Parpadeo y cuenta atrás de la invulnerabilidad
+    private void gestionarInvulnerabilidad() {
+        if (tiempoInvulnerable > 0) {
+            tiempoInvulnerable--;
+            if ((tiempoInvulnerable / 5) % 2 == 0) {
+                getImage().setTransparency(80);    // casi transparente
+            } else {
+                getImage().setTransparency(255);   // normal
+            }
+        } else {
+            getImage().setTransparency(255);
+        }
+    }
+    
+ // Métodos que llaman los coleccionables al ser recogidos
+    public void sumarMoneda() {
+        monedas++;
+        System.out.println("Monedas: " + monedas);
+    }
+
+    public void sumarEstrella() {
+        estrellas++;
+        System.out.println("Estrellas: " + estrellas);
+    }
+
+    public void recogerLlave() {
+        tieneLlave = true;
+        System.out.println("¡Llave conseguida!");
+    }
+
+    // Getters: los usaremos luego para el marcador y para abrir la puerta
+    public int getMonedas() { return monedas; }
+    public int getEstrellas() { return estrellas; }
+    public boolean getTieneLlave() { return tieneLlave; }
+    public int getVidas() { return vidas; }
 }

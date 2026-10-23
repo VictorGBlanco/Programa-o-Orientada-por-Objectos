@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Coleccionable
+comment0.text=\r\n\ Write\ a\ description\ of\ class\ Coleccionable\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Pau\ Altemir\ y\ Tania\ Vieira\ \r\n\ @version\ \r\n
+comment1.params=nombreImagen\ ancho\ alto
+comment1.target=Coleccionable(java.lang.String,\ int,\ int)
+comment2.params=
+comment2.target=void\ act()
+comment3.params=jugador
+comment3.target=void\ alRecogerse(Jugador)
+numComments=4
