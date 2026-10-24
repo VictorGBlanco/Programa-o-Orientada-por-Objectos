@@ -1,0 +1,71 @@
+import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+
+public class Nivel2 extends World {
+    
+    private Zig zig;
+    private Zag zag;
+
+public Nivel2() {
+        // Mantenemos la resolución original de 800x600[cite: 15]
+        super(800, 600, 1);
+    
+        // Cargamos la nueva ilustración del castillo
+        GreenfootImage fondo = new GreenfootImage("fondo2.png");
+        
+        // La forzamos a ajustarse a los 800x600 px del juego
+        fondo.scale(getWidth(), getHeight());
+        
+        // La establecemos de fondo
+        setBackground(fondo);
+        
+        prepararNivel();
+    }
+
+    private void prepararNivel() {
+        // 1. EL PUENTE CENTRAL 
+        // Cubre casi toda la pantalla, dejando un abismo debajo mortal
+        Plataforma puente = new Plataforma(440, 25);
+        addObject(puente, 210, 420); // X: 325, Y: 450
+
+        // 2. EL PEDESTAL DEL "HACHA" Y LA SALIDA
+        // Plataforma separada al fondo a la derecha (hay que saltar para llegar)
+        Plataforma pedestal = new Plataforma(320, 25);
+        addObject(pedestal, 700, 420);
+
+        // 3. LOS MUROS DEL CASTILLO (Para dar el ambiente cerrado y agobiante)
+        Plataforma muroIzq = new Plataforma(20, 600);
+        addObject(muroIzq, 10, 300);
+        
+        Plataforma techo = new Plataforma(800, 50);
+        addObject(techo, 400, 25);
+        
+        Plataforma platFlotanteIzq = new Plataforma(100, 25);
+        addObject(platFlotanteIzq, 320, 285); 
+        
+        // Plataforma flotante derecha (Más alta y encajada en el arco de la derecha)
+        Plataforma platFlotanteDer = new Plataforma(100, 25);
+        addObject(platFlotanteDer, 640, 250);
+        
+        // 5. EL OBJETIVO Y LA SALIDA
+        // La llave está en el pedestal de la derecha simulando el hacha[cite: 13]
+        // La puerta de salida justo detrás
+        addObject(new Puerta(), 760, 360);
+
+        // 7. LOS JUGADORES (Empiezan acorralados a la izquierda)
+        zig = new Zig();
+        addObject(zig, 100, 370); // Zig con su imagen azul
+
+        zag = new Zag();
+        addObject(zag, 180, 370); // Zag con su imagen roja
+    }
+    
+    public void act() {
+        actualizarMarcador();
+    }
+
+    private void actualizarMarcador() {
+        // Bajamos el marcador a la altura (80) para que no se superponga con el techo negro
+        showText("ZIG  Vidas: " + zig.getVidas() + "  Monedas: " + zig.getMonedas() + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 80);
+        showText("ZAG  Vidas: " + zag.getVidas() + "  Monedas: " + zag.getMonedas() + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 80);
+    }
+}

@@ -23,7 +23,11 @@ public class Jugador extends Entidade {
     private boolean tieneLlave = false;
     private String teclaDisparar;
     private int tiempoRecarga = 0;   // frames hasta poder volver a disparar
-
+    private boolean quemandose = false;
+    private int origenX;               // Guardará la coordenada X de inicio
+    private int origenY;               // Guardará la coordenada Y de inicio
+    private boolean origenGuardado = false; // Para saber si ya hemos memorizado el punto
+    
     // Constructor: recibe las teclas y el color del personaje
     public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar,String teclaDisparar, Color color) {
         this.teclaIzquierda = teclaIzquierda;
@@ -40,11 +44,24 @@ public class Jugador extends Entidade {
 
     // Se ejecuta una vez por frame
     public void act() {
+        // 1. En el primer frame de vida, memorizamos dónde ha aparecido para el TP
+        if (!origenGuardado) {
+            origenX = getX();
+            origenY = getY();
+            origenGuardado = true;
+        }
+
+        // 2. Si se está quemando, solo hace la animación y bloquea los controles
+        if (quemandose) {
+            animacionQuemar();
+            return; 
+        }
         moverseALosLados();
         saltar();
         aplicarGravedad();
         gestionarInvulnerabilidad();
         disparar();
+        comprobarCaidaLava();
     }
 
     // Mueve al personaje a izquierda o derecha según la tecla pulsada
@@ -126,6 +143,38 @@ public class Jugador extends Entidade {
             int direccion = mirandoDerecha ? 1 : -1;
             getWorld().addObject(new Proyectil(direccion), getX() + direccion * 30, getY());
             tiempoRecarga = 30;   // algo menos de un segundo entre disparos
+        }
+    }
+    
+    private void comprobarCaidaLava() {
+        // Solo le quitamos la vida si toca el fondo y NO se estaba quemando ya
+        if (getY() >= getWorld().getHeight() - 15 && !quemandose) {
+            quemandose = true; 
+            vidas--; // ¡Pierde solo 1 vida!
+        }
+    }
+
+    private void animacionQuemar() {
+        GreenfootImage imagen = getImage();
+        int transparencia = imagen.getTransparency();
+        
+        // Fase 1: Desvanecimiento progresivo
+        if (transparencia > 10) {
+            imagen.setTransparency(transparencia - 10);
+            setLocation(getX(), getY() + 1); 
+        } 
+        // Fase 2: La animación ha terminado, decidimos qué pasa
+        else {
+            if (vidas > 0) {
+                // A) Le quedan vidas: Hacemos el TP, lo volvemos 100% opaco y le damos invulnerabilidad
+                setLocation(origenX, origenY);
+                imagen.setTransparency(255);
+                quemandose = false;
+                tiempoInvulnerable = 90; // Parpadea al reaparecer para que no le peguen al instante
+            } else {
+                // B) Era su última vida: Pantalla de derrota
+                Greenfoot.setWorld(new GameOver());
+            }
         }
     }
 

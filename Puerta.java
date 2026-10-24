@@ -15,21 +15,21 @@ public class Puerta extends Actor {
         dibujar();
     }
 
-    // Dibuja la puerta: marrón si está cerrada, verde si está abierta
+// Dibuja la puerta con el nuevo sprite de transición
     private void dibujar() {
-        GreenfootImage imagen = new GreenfootImage(50, 80);
+        GreenfootImage imagen = new GreenfootImage("puerta_castillo.png");
+        
+        // La escalamos para que tenga un tamaño chulo en el escenario (ej. 75x100 o vuestras medidas)
+        imagen.scale(75, 100); 
+        
         if (abierta) {
-            imagen.setColor(new Color(40, 160, 60));
+            // Si está abierta, la ponemos a mitad de opacidad para que los jugadores vean que se puede pasar
+            imagen.setTransparency(100); 
         } else {
-            imagen.setColor(new Color(120, 70, 20));
+            // Si está cerrada, se ve al 100%
+            imagen.setTransparency(255);
         }
-        imagen.fill();
-        imagen.setColor(Color.BLACK);
-        imagen.drawRect(0, 0, 49, 79);      // borde
-        if (!abierta) {
-            imagen.setColor(Color.YELLOW);
-            imagen.fillOval(36, 38, 8, 8);  // pomo
-        }
+        
         setImage(imagen);
     }
 
@@ -50,12 +50,21 @@ public class Puerta extends Actor {
         }
     }
 
-    // De momento termina el juego; luego aquí se pasará al Nivel2
+    // Transición real al siguiente nivel
     private void abrir() {
         abierta = true;
         dibujar();
-        getWorld().showText("¡Nivel completado!", 400, 300);
-        Greenfoot.stop();
-        // Cuando exista Nivel2: Greenfoot.setWorld(new Nivel2());
+        
+        World mundoActual = getWorld();
+        
+        // Comprobamos en qué nivel estamos para saber a cuál saltar
+        if (mundoActual instanceof Nivel1) {
+            // Si estamos en el Nivel 1, cargamos el Nivel 2 (El castillo)
+            Greenfoot.setWorld(new Nivel2());
+        } else {
+            // Si ya estamos en el Nivel 2, ¡hemos ganado!
+            mundoActual.showText("¡HAS GANADO EL JUEGO!", 400, 300);
+            Greenfoot.stop(); // Aquí sí paramos el juego porque es el final
+        }
     }
 }
