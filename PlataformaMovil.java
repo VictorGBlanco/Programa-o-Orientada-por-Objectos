@@ -1,5 +1,11 @@
 import greenfoot.*;  
 
+/**
+ * Write a description of class Entidade here.
+ * 
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
+ */
 public class PlataformaMovil extends Plataforma {
     private int velocidad = 2;
     private int distanciaRecorrida = 0;

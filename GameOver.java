@@ -1,5 +1,11 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
+/**
+ * Write a description of class Entidade here.
+ * 
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
+ */
 public class GameOver extends World {
 
     public GameOver() {    

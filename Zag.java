@@ -1,11 +1,11 @@
+import greenfoot.*;
+
 /**
  * Write a description of class Entidade here.
  * 
  * @author Víctor González,Tania Vieira y Pau Altemir. 
- * @version (a version number or a date)
+ * @version 1.0
  */
-import greenfoot.*;
-
 // Segundo espía: se mueve con las flechas y salta con la flecha arriba
 public class Zag extends Jugador {
     public Zag() {

@@ -1,14 +1,20 @@
 import greenfoot.*;  
 
+/**
+ * Write a description of class Entidade here.
+ * 
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
+ */
 public class Fantasma extends Inimigo {
 
     // Constructor del Fantasma
     public Fantasma() {
         super(); // Llama al constructor de la clase Inimigo
         
-        // Cargamos la imagen de tu fantasma y la escalamos para que no mida 1280px
+        // Cargamos la imagen de tu fantasma y la escalamos
         GreenfootImage imagenFantasma = new GreenfootImage("fantasma.png");
-        imagenFantasma.scale(100, 100); // Cambia el tamaño si lo ves muy grande o pequeño
+        imagenFantasma.scale(100, 100); 
         setImage(imagenFantasma);
     }
 
@@ -20,13 +26,10 @@ public class Fantasma extends Inimigo {
         if (jugadorTocando != null) {
             Jugador miJugador = (Jugador) jugadorTocando;
             
-            // 1. Le quita la vida
-            miJugador.recibirDano();
+            //Le quita la vida 
+            miJugador.recibirImpacto();
             
-            // 2. Mensaje en consola del susto
-            System.out.println("¡¡BUUUH!! El fantasma ha asustado al espía.");
-            
-            // 3. Empujar al ESPÍA (calculamos hacia qué lado mandarlo)
+            //Empujar al ESPÍA 
             int fuerzaEmpuje = 45; // Los píxeles que retrocede el espía
             
             if (miJugador.getX() < getX()) {

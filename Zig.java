@@ -4,7 +4,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * Write a description of class Entidade here.
  * 
  * @author Víctor González,Tania Vieira y Pau Altemir. 
- * @version (a version number or a date)
+ * @version 1.0
  */
 // Primer espía: se mueve con A, D y salta con W
 public class Zig extends Jugador {

@@ -1,10 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Llave here.
+ * Write a description of class Entidade here.
  * 
- * @author (your name) 
- * @version (a version number or a date)
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
  */
 // Llave.java
 public class Llave extends Coleccionable {

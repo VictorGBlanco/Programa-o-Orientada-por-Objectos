@@ -1,10 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Puerta here.
+ * Write a description of class Entidade here.
  * 
- * @author (your name) 
- * @version (a version number or a date)
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
  */
 // Puerta de salida: solo se abre si el jugador que la toca tiene la llave
 public class Puerta extends Actor {
@@ -15,11 +15,11 @@ public class Puerta extends Actor {
         dibujar();
     }
 
-// Dibuja la puerta con el nuevo sprite de transición
+    // Dibuja la puerta con el nuevo sprite de transición
     private void dibujar() {
         GreenfootImage imagen = new GreenfootImage("puerta_castillo.png");
         
-        // La escalamos para que tenga un tamaño chulo en el escenario (ej. 75x100 o vuestras medidas)
+        // La escalamos para que tenga un tamaño chulo en el escenario 
         imagen.scale(75, 100); 
         
         if (abierta) {

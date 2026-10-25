@@ -1,70 +1,64 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;  
 
 /**
  * Write a description of class Entidade here.
  * 
  * @author Víctor González,Tania Vieira y Pau Altemir. 
- * @version (a version number or a date)
+ * @version 1.0
  */
-
-// Personaje controlado por un jugador con el teclado
 public class Jugador extends Entidade {
     
-
-    // Teclas de este jugador (privadas: solo se usan dentro de esta clase)
     private String teclaIzquierda;
     private String teclaDerecha;
     private String teclaSaltar;
     private boolean mirandoDerecha = true;
-    private int vidas = 3;
-    private int tiempoInvulnerable = 0;   // frames que le quedan sin poder recibir daño
+    
+    private int tiempoInvulnerable = 0;   
     private int monedas = 0;
     private int estrellas = 0;
     private boolean tieneLlave = false;
     private String teclaDisparar;
-    private int tiempoRecarga = 0;   // frames hasta poder volver a disparar
+    private int tiempoRecarga = 0;   
     private boolean quemandose = false;
-    private int origenX;               // Guardará la coordenada X de inicio
-    private int origenY;               // Guardará la coordenada Y de inicio
-    private boolean origenGuardado = false; // Para saber si ya hemos memorizado el punto
+    private int origenX;               
+    private int origenY;               
+    private boolean origenGuardado = false; 
     
-    // Constructor: recibe las teclas y el color del personaje
-    public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar,String teclaDisparar, Color color) {
+    public Jugador(String teclaIzquierda, String teclaDerecha, String teclaSaltar, String teclaDisparar, Color color) {
         this.teclaIzquierda = teclaIzquierda;
         this.teclaDerecha = teclaDerecha;
         this.teclaSaltar = teclaSaltar;
         this.teclaDisparar = teclaDisparar;
+        
+        vidas = 3; // Heredado de Entidade
 
-        // De momento es un rectángulo de color (luego se cambia por una imagen)
         GreenfootImage imagen = new GreenfootImage(30, 50);
         imagen.setColor(color);
         imagen.fill();
         setImage(imagen);
     }
 
-    // Se ejecuta una vez por frame
     public void act() {
-        // 1. En el primer frame de vida, memorizamos dónde ha aparecido para el TP
         if (!origenGuardado) {
             origenX = getX();
             origenY = getY();
             origenGuardado = true;
         }
 
-        // 2. Si se está quemando, solo hace la animación y bloquea los controles
         if (quemandose) {
             animacionQuemar();
             return; 
         }
+        
         moverseALosLados();
         saltar();
         aplicarGravedad();
         gestionarInvulnerabilidad();
         disparar();
         comprobarCaidaLava();
+        comprobarDanioEnemigos();
     }
 
-    // Mueve al personaje a izquierda o derecha según la tecla pulsada
     private void moverseALosLados() {
         if (Greenfoot.isKeyDown(teclaIzquierda)) {
             setLocation(getX() - 3, getY());
@@ -82,75 +76,59 @@ public class Jugador extends Entidade {
         }
     }
 
-    // Salta solo si está apoyado en el suelo (así no se puede saltar en el aire)
     private void saltar() {
         if (estaEnElSuelo() && Greenfoot.isKeyDown(teclaSaltar)) {
-            velocidadVertical = -20;   // negativo = hacia arriba
+            velocidadVertical = -20;   
         }
     }
     
-    public void recibirDano() {
-        // Si acaba de recibir un golpe, ignoramos este
-        if (tiempoInvulnerable > 0) {
-            return;
-        }
-
-        vidas--;
-        tiempoInvulnerable = 90;   // unos 2 segundos de invulnerabilidad
-
-        // Sin vidas: se acaba la partida
-        // Sin vidas: se acaba la partida y saltamos a la nueva pantalla
-        if (vidas <= 0) {
-            Greenfoot.setWorld(new GameOver()); // <-- ¡Esto cambia! Cambia de pantalla
+    //Sobrescribimos el impacto para añadir la invulnerabilidad
+    @Override
+    public void recibirImpacto() {
+        if (tiempoInvulnerable > 0) return; // Ignora el daño si es invulnerable
+        
+        tiempoInvulnerable = 90; 
+        super.recibirImpacto(); // Llama al método del padre que resta la vida y comprueba si muere
     }
-}
-        // Parpadeo y cuenta atrás de la invulnerabilidad
+
+    //Lo que hace el jugador al morir
+    @Override
+    protected void morir() {
+        Greenfoot.setWorld(new GameOver());
+    }
+
     private void gestionarInvulnerabilidad() {
         if (tiempoInvulnerable > 0) {
             tiempoInvulnerable--;
             if ((tiempoInvulnerable / 5) % 2 == 0) {
-                getImage().setTransparency(80);    // casi transparente
+                getImage().setTransparency(80);    
             } else {
-                getImage().setTransparency(255);   // normal
+                getImage().setTransparency(255);   
             }
         } else {
             getImage().setTransparency(255);
         }
     }
     
- // Métodos que llaman los coleccionables al ser recogidos
-    public void sumarMoneda() {
-        monedas++;
-        System.out.println("Monedas: " + monedas);
-    }
-
-    public void sumarEstrella() {
-        estrellas++;
-        System.out.println("Estrellas: " + estrellas);
-    }
-
-    public void recogerLlave() {
-        tieneLlave = true;
-        System.out.println("¡Llave conseguida!");
-    }
+    public void sumarMoneda() { monedas++; }
+    public void sumarEstrella() { estrellas++; }
+    public void recogerLlave() { tieneLlave = true; }
     
-        // Lanza un proyectil hacia donde mira el personaje (con tiempo de recarga)
     private void disparar() {
-        if (tiempoRecarga > 0) {
-            tiempoRecarga--;
-        }
+        if (tiempoRecarga > 0) tiempoRecarga--;
+        
         if (tiempoRecarga == 0 && Greenfoot.isKeyDown(teclaDisparar)) {
             int direccion = mirandoDerecha ? 1 : -1;
             getWorld().addObject(new Proyectil(direccion), getX() + direccion * 30, getY());
-            tiempoRecarga = 30;   // algo menos de un segundo entre disparos
+            tiempoRecarga = 30;   
         }
     }
     
     private void comprobarCaidaLava() {
-        // Solo le quitamos la vida si toca el fondo y NO se estaba quemando ya
         if (getY() >= getWorld().getHeight() - 15 && !quemandose) {
             quemandose = true; 
-            vidas--; // ¡Pierde solo 1 vida!
+            vidas--; 
+            if (vidas <= 0) morir();
         }
     }
 
@@ -158,31 +136,37 @@ public class Jugador extends Entidade {
         GreenfootImage imagen = getImage();
         int transparencia = imagen.getTransparency();
         
-        // Fase 1: Desvanecimiento progresivo
         if (transparencia > 10) {
             imagen.setTransparency(transparencia - 10);
             setLocation(getX(), getY() + 1); 
-        } 
-        // Fase 2: La animación ha terminado, decidimos qué pasa
-        else {
+        } else {
             if (vidas > 0) {
-                // A) Le quedan vidas: Hacemos el TP, lo volvemos 100% opaco y le damos invulnerabilidad
                 setLocation(origenX, origenY);
                 imagen.setTransparency(255);
                 quemandose = false;
-                tiempoInvulnerable = 90; // Parpadea al reaparecer para que no le peguen al instante
+                tiempoInvulnerable = 90; 
             } else {
-                // B) Era su última vida: Pantalla de derrota
-                Greenfoot.setWorld(new GameOver());
+                morir();
+            }
+        }
+    }
+    
+    private void comprobarDanioEnemigos() {
+        if (tiempoInvulnerable > 0 || quemandose) return;
+
+        if (isTouching(Inimigo.class) || isTouching(RayoBoss.class)) {
+            vidas--; 
+            if (vidas > 0) {
+                setLocation(origenX, origenY);
+                tiempoInvulnerable = 90;
+            } else {
+                morir();
             }
         }
     }
 
-    // Getters: los usaremos luego para el marcador y para abrir la puerta
     public int getMonedas() { return monedas; }
     public int getEstrellas() { return estrellas; }
     public boolean getTieneLlave() { return tieneLlave; }
     public int getVidas() { return vidas; }
-    
-    
 }

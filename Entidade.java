@@ -1,47 +1,48 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
 /**
  * Write a description of class Entidade here.
  * 
  * @author Víctor González,Tania Vieira y Pau Altemir. 
- * @version (a version number or a date)
+ * @version 1.0
  */
-import greenfoot.*;
-
-// Clase base de los personajes que se mueven y les afecta la gravedad
 public abstract class Entidade extends Actor {
 
-    // Velocidad vertical: positiva = cayendo, negativa = subiendo
+    //SISTEMA DE VIDA UNIVERSAL
+    protected int vidas; 
+
+    public void recibirImpacto() {
+        vidas--;
+        if (vidas <= 0) {
+            morir();
+        }
+    }
+
+    // Obliga a Jugador e Inimigo a definir qué pasa cuando mueren
+    protected abstract void morir();
+
+    //FÍSICAS 
     protected int velocidadVertical = 0;
 
-    // Dice si hay una plataforma justo debajo de los pies
     protected boolean estaEnElSuelo() {
         int mitadAltura = getImage().getHeight() / 2;
         Actor suelo = getOneObjectAtOffset(0, mitadAltura + 1, Plataforma.class);
         return suelo != null;
     }
 
-    // Dice si hay una plataforma justo encima de la cabeza
     protected boolean tocaTecho() {
         int mitadAltura = getImage().getHeight() / 2;
         Actor techo = getOneObjectAtOffset(0, - mitadAltura - 1, Plataforma.class);
         return techo != null;
     }
 
-    // Aplica la gravedad en cada frame
     protected void aplicarGravedad() {
-        velocidadVertical = velocidadVertical + 1;   // la gravedad acelera la caída
-        if (velocidadVertical > 12) {
-            velocidadVertical = 12;                  // límite de velocidad de caída
-        }
+        velocidadVertical = velocidadVertical + 1;
+        if (velocidadVertical > 12) velocidadVertical = 12;
 
-        // sentido: 1 si baja, -1 si sube
         int sentido = 1;
-        if (velocidadVertical < 0) {
-            sentido = -1;
-        }
+        if (velocidadVertical < 0) sentido = -1;
 
-        // Nos movemos de pixel en pixel, parando si chocamos
         int pasos = Math.abs(velocidadVertical);
         for (int i = 0; i < pasos; i++) {
             if (sentido == 1 && estaEnElSuelo()) {

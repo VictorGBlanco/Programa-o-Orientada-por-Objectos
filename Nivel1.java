@@ -1,10 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Nivel1 here.
+ * Write a description of class Entidade here.
  * 
- * @author (your name) 
- * @version (a version number or a date)
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
  */
 public class Nivel1 extends World {
     
@@ -29,11 +29,11 @@ public class Nivel1 extends World {
     }
 
     private void prepararNivel() {
-        // 1. Suelo principal en la parte inferior (ancho: 800px, alto: 40px)
+        //Suelo principal en la parte inferior (ancho: 800px, alto: 40px)
         Plataforma suelo = new Plataforma(800, 40);
         addObject(suelo, 400, 580); // X: centro de la pantalla, Y: cerca del fondo
 
-        // 2. Algunas plataformas flotantes para probar saltos
+        //Algunas plataformas flotantes para probar saltos
         Plataforma plat1 = new Plataforma(200, 20);
         addObject(plat1, 200, 420);
 

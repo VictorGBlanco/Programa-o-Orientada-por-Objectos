@@ -1,10 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Coleccionable here.
+ * Write a description of class Entidade here.
  * 
- * @author Víctor González, Pau Altemir y Tania Vieira 
- * @version 
+ * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @version 1.0
  */
 // Clase base de todo lo que se puede recoger (monedas, llaves, estrellas...)
 public abstract class Coleccionable extends Actor {
@@ -12,7 +12,7 @@ public abstract class Coleccionable extends Actor {
     // Recibe el nombre de la imagen y el tamaño al que se escala
     public Coleccionable(String nombreImagen, int ancho, int alto) {
         GreenfootImage imagen = new GreenfootImage(nombreImagen);
-        imagen.scale(ancho, alto);   // las imágenes originales son enormes
+        imagen.scale(ancho, alto);   
         setImage(imagen);
     }
     
