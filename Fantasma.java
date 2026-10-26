@@ -1,9 +1,10 @@
 import greenfoot.*;  
 
 /**
- * Write a description of class Entidade here.
+ * Fantasma: Enemigo estándar que patrulla plataformas. Hace daño al contacto, 
+ * pero puede ser aturdido con piedras o derrotado saltando sobre él.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class Fantasma extends Inimigo {
@@ -25,6 +26,10 @@ public class Fantasma extends Inimigo {
         
         if (jugadorTocando != null) {
             Jugador miJugador = (Jugador) jugadorTocando;
+            // Si el espía nos está pisando, no le hacemos daño
+            if (miJugador.pisaA(this)) {
+                return;
+            }
             
             //Le quita la vida 
             miJugador.recibirImpacto();

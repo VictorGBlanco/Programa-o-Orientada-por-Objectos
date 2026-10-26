@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * Puerta: Salida del Nivel 1. Solo permite el paso a los jugadores si 
+ * previamente han recogido el objeto Llave.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 // Puerta de salida: solo se abre si el jugador que la toca tiene la llave
@@ -61,10 +62,6 @@ public class Puerta extends Actor {
         if (mundoActual instanceof Nivel1) {
             // Si estamos en el Nivel 1, cargamos el Nivel 2 (El castillo)
             Greenfoot.setWorld(new Nivel2());
-        } else {
-            // Si ya estamos en el Nivel 2, ¡hemos ganado!
-            mundoActual.showText("¡HAS GANADO EL JUEGO!", 400, 300);
-            Greenfoot.stop(); // Aquí sí paramos el juego porque es el final
         }
     }
 }

@@ -1,9 +1,10 @@
 import greenfoot.*;
 
 /**
- * Write a description of class Entidade here.
+ * Entidade (Abstracta): Superclase de todos los actores con vida en el juego. 
+ * Gestiona el sistema de físicas, las vidas y el método universal de recibirImpacto().
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public abstract class Entidade extends Actor {

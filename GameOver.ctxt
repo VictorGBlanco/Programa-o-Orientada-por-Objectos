@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=GameOver
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ GameOver\:\ Pantalla\ de\ derrota.\ Se\ muestra\ cuando\ un\ jugador\ pierde\ todas\ sus\ \r\n\ vidas.\ Permite\ reiniciar\ la\ partida\ pulsando\ [ENTER].\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=GameOver()
 comment2.params=

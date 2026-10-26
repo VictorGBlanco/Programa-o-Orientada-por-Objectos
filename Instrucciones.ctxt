@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=Instrucciones
+comment0.text=\r\n\ Instrucciones\:\ Pantalla\ intermedia\ que\ explica\ los\ controles,\ mec\u00E1nicas\ \r\n\ (pisot\u00F3n,\ aturdimiento)\ y\ el\ objetivo\ antes\ de\ comenzar\ el\ Nivel\ 1.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
+comment1.params=
+comment1.target=Instrucciones()
+comment2.params=fondo\ texto\ y
+comment2.target=void\ subtitulo(greenfoot.GreenfootImage,\ java.lang.String,\ int)
+comment3.params=fondo\ texto\ y
+comment3.target=void\ linea(greenfoot.GreenfootImage,\ java.lang.String,\ int)
+comment4.params=
+comment4.target=void\ act()
+numComments=5

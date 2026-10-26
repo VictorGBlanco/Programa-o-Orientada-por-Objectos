@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Zag
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Zag\:\ Esp\u00EDa\ Rojo\ (Jugador\ 2).\ Se\ controla\ mediante\ las\ Flechas\ de\ Direcci\u00F3n\ \r\n\ Izquierda/Derecha\ (moverse),\ Arriba\ (saltar)\ y\ Abajo\ (lanzar\ piedra\ para\ aturdir).\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=Zag()
 numComments=2

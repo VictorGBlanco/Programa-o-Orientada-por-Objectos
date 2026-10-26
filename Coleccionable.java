@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * Coleccionable (Abstracta): Clase base para todos los objetos estáticos 
+ * que los jugadores pueden recoger del mapa al interactuar con ellos.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 // Clase base de todo lo que se puede recoger (monedas, llaves, estrellas...)

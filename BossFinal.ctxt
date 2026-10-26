@@ -1,8 +1,10 @@
 #BlueJ class context
 comment0.target=BossFinal
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ BossFinal\:\ El\ Esp\u00EDa\ Maldito.\ Obst\u00E1culo\ invencible\ del\ Nivel\ 2.\ Flota\ en\ el\ eje\ Y,\ \r\n\ invoca\ Fantasmas\ (m\u00E1ximo\ 4)\ y\ dispara\ rayos\ horizontales\ peri\u00F3dicamente.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=BossFinal()
+comment10.params=
+comment10.target=boolean\ serPisado()
 comment2.params=mundo
 comment2.target=void\ addedToWorld(greenfoot.World)
 comment3.params=
@@ -18,5 +20,5 @@ comment7.target=void\ dispararRayo()
 comment8.params=
 comment8.target=void\ volverAEsperar()
 comment9.params=
-comment9.target=void\ morir()
-numComments=10
+comment9.target=void\ aturdir()
+numComments=11

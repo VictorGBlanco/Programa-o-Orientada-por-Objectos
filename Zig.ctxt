@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Zig
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Zig\:\ Esp\u00EDa\ Azul\ (Jugador\ 1).\ Se\ controla\ mediante\ las\ teclas\ A,\ D\ (moverse),\ \r\n\ W\ (saltar)\ y\ S\ (lanzar\ piedra\ para\ aturdir).\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=Zig()
 numComments=2

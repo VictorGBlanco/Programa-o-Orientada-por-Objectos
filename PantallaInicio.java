@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * PantallaInicio: Mundo inicial del juego. Muestra el título y espera a que los 
+ * jugadores pulsen [ENTER] para leer las instrucciones.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class PantallaInicio extends World {
@@ -25,7 +26,7 @@ public class PantallaInicio extends World {
     public void act() {
         // Si el usuario pulsa Enter o hace clic con el ratón, se inicia el nivel 1
         if (Greenfoot.isKeyDown("enter") || Greenfoot.mouseClicked(null)) {
-            Greenfoot.setWorld(new Nivel1());
+                Greenfoot.setWorld(new Instrucciones());
         }
     }
 }

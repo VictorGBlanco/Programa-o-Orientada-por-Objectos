@@ -1,9 +1,10 @@
 import greenfoot.*;
 
 /**
- * Write a description of class Entidade here.
+ * RayoBoss: Láser oscuro de energía disparado por el Boss Final. Ocupa gran 
+ * parte del mapa y desaparece tras unos instantes.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class RayoBoss extends Actor {

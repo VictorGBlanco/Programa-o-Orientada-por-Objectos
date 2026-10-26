@@ -1,14 +1,15 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * Plataforma: Bloque de suelo sólido básico sobre el que las Entidades 
+ * pueden caminar, saltar y colisionar.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class Plataforma extends Actor {
 
-// Constructor de la plataforma
+    // Constructor de la plataforma
     public Plataforma(int ancho, int alto) {
 
         

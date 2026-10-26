@@ -1,9 +1,10 @@
 import greenfoot.*;  
 
 /**
- * Write a description of class Entidade here.
+ * PlataformaMovil: Bloque de suelo que se desplaza automáticamente en 
+ * bucle, añadiendo un desafío de saltos precisos.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class PlataformaMovil extends Plataforma {

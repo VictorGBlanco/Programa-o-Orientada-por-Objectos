@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * GameOver: Pantalla de derrota. Se muestra cuando un jugador pierde todas sus 
+ * vidas. Permite reiniciar la partida pulsando [ENTER].
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class GameOver extends World {

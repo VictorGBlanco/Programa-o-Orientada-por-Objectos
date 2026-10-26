@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Nivel2
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Nivel2\:\ Escenario\ final\ y\ guarida\ del\ Esp\u00EDa\ Maldito.\ Los\ jugadores\ deben\ \r\n\ sobrevivir\ a\ sus\ ataques,\ esquivar\ los\ rayos\ y\ alcanzar\ la\ Estrella\ para\ ganar.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=Nivel2()
 comment2.params=

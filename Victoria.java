@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * Victoria: Pantalla de celebración. Se activa cuando los jugadores tocan la 
+ * Estrella en el Nivel 2, confirmando que han sobrevivido y completado el juego.
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 public class Victoria extends World {

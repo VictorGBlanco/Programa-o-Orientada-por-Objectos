@@ -1,9 +1,10 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class Entidade here.
+ * Zig: Espía Azul (Jugador 1). Se controla mediante las teclas A, D (moverse), 
+ * W (saltar) y S (lanzar piedra para aturdir).
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 // Primer espía: se mueve con A, D y salta con W

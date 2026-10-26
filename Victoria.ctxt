@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Victoria
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Victoria\:\ Pantalla\ de\ celebraci\u00F3n.\ Se\ activa\ cuando\ los\ jugadores\ tocan\ la\ \r\n\ Estrella\ en\ el\ Nivel\ 2,\ confirmando\ que\ han\ sobrevivido\ y\ completado\ el\ juego.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=Victoria()
 comment2.params=

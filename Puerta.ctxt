@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Puerta
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Puerta\:\ Salida\ del\ Nivel\ 1.\ Solo\ permite\ el\ paso\ a\ los\ jugadores\ si\ \r\n\ previamente\ han\ recogido\ el\ objeto\ Llave.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=Puerta()
 comment2.params=

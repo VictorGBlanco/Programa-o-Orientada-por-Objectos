@@ -1,9 +1,10 @@
 import greenfoot.*;
 
 /**
- * Write a description of class Entidade here.
+ * Zag: Espía Rojo (Jugador 2). Se controla mediante las Flechas de Dirección 
+ * Izquierda/Derecha (moverse), Arriba (saltar) y Abajo (lanzar piedra para aturdir).
  * 
- * @author Víctor González,Tania Vieira y Pau Altemir. 
+ * @author Víctor González, Tania Vieira, Pau Altemir
  * @version 1.0
  */
 // Segundo espía: se mueve con las flechas y salta con la flecha arriba

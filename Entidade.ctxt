@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Entidade
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Entidade\ (Abstracta)\:\ Superclase\ de\ todos\ los\ actores\ con\ vida\ en\ el\ juego.\ \r\n\ Gestiona\ el\ sistema\ de\ f\u00EDsicas,\ las\ vidas\ y\ el\ m\u00E9todo\ universal\ de\ recibirImpacto().\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=void\ recibirImpacto()
 comment2.params=

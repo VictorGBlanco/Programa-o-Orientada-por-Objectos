@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Plataforma
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ Plataforma\:\ Bloque\ de\ suelo\ s\u00F3lido\ b\u00E1sico\ sobre\ el\ que\ las\ Entidades\ \r\n\ pueden\ caminar,\ saltar\ y\ colisionar.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=ancho\ alto
 comment1.target=Plataforma(int,\ int)
 numComments=2

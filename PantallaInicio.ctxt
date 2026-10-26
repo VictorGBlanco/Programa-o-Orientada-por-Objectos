@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=PantallaInicio
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ Entidade\ here.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,Tania\ Vieira\ y\ Pau\ Altemir.\ \r\n\ @version\ 1.0\r\n
+comment0.text=\r\n\ PantallaInicio\:\ Mundo\ inicial\ del\ juego.\ Muestra\ el\ t\u00EDtulo\ y\ espera\ a\ que\ los\ \r\n\ jugadores\ pulsen\ [ENTER]\ para\ leer\ las\ instrucciones.\r\n\ \r\n\ @author\ V\u00EDctor\ Gonz\u00E1lez,\ Tania\ Vieira,\ Pau\ Altemir\r\n\ @version\ 1.0\r\n
 comment1.params=
 comment1.target=PantallaInicio()
 comment2.params=
