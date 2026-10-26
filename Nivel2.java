@@ -52,6 +52,17 @@ public class Nivel2 extends World {
         Plataforma platFlotanteDer = new Plataforma(100, 25);
         addObject(platFlotanteDer, 640, 250);
         
+        // Plataforma nueva sobre el hueco del puente: abre una ruta alta hacia la derecha
+        Plataforma platCentro = new Plataforma(100, 25);
+        addObject(platCentro, 485, 330);
+
+        // Plataforma nueva arriba a la izquierda: sitio para esquivar el rayo en vertical
+        Plataforma platAltaIzq = new Plataforma(100, 25);
+        addObject(platAltaIzq, 120, 250);
+
+        addObject(new Moneda(), 485, 300);
+        addObject(new Moneda(), 120, 220);
+        
         addObject(new Moneda(), 320, 255);
         addObject(new Moneda(), 640, 220);
         
@@ -74,7 +85,10 @@ public class Nivel2 extends World {
 
     private void actualizarMarcador() {
         // Bajamos el marcador a la altura (80) para que no se superponga con el techo negro
-        showText("ZIG  Vidas: " + zig.getVidas() + "  Monedas: " + zig.getMonedas() + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 80);
-        showText("ZAG  Vidas: " + zag.getVidas() + "  Monedas: " + zag.getMonedas() + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 80);
-    }
+        showText("ZIG  Vidas: " + zig.getVidas() + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 80);
+        showText("Monedas: " + zig.getMonedas() + "  Derrotados: " + zig.getEnemigosDerrotados(), 150, 100);
+
+        showText("ZAG  Vidas: " + zag.getVidas() + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 80);
+        showText("Monedas: " + zag.getMonedas() + "  Derrotados: " + zag.getEnemigosDerrotados(), 650, 100);
+}
 }

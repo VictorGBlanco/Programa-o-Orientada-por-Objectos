@@ -25,7 +25,7 @@ public class PantallaInicio extends World {
     public void act() {
         // Si el usuario pulsa Enter o hace clic con el ratón, se inicia el nivel 1
         if (Greenfoot.isKeyDown("enter") || Greenfoot.mouseClicked(null)) {
-            Greenfoot.setWorld(new Nivel1());
+                Greenfoot.setWorld(new Instrucciones());
         }
     }
 }

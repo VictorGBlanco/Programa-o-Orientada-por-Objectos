@@ -15,5 +15,10 @@ public class Estrella extends Coleccionable {
     @Override
     protected void alRecogerse(Jugador jugador) {
         jugador.sumarEstrella();
+
+        // En el Nivel 2 la estrella es la meta: ganamos la partida
+        if (getWorld() instanceof Nivel2) {
+            Greenfoot.setWorld(new Victoria());
+        }
     }
 }

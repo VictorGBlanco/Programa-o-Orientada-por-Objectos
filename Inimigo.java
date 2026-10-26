@@ -10,12 +10,23 @@ public class Inimigo extends Entidade {
     protected int velocidad = 2;
     private int limitePatrulla = 150;
     private int xInicial;
+    private int tiempoAturdido = 0;   // frames que le quedan aturdido
     
     public Inimigo() {
         vidas = 2; // Usamos la variable heredada del padre
     }
 
     public void act() {
+        // Aturdido: se queda quieto, apagado y sin hacer daño
+        if (tiempoAturdido > 0) {
+            tiempoAturdido--;
+            getImage().setTransparency(110);
+            if (tiempoAturdido == 0) {
+                getImage().setTransparency(255);
+            }
+            return;
+        }
+
         patrullar();
         atacarJugador();
     }
@@ -33,7 +44,7 @@ public class Inimigo extends Entidade {
 
     protected void atacarJugador() {
         Jugador jugador = (Jugador) getOneIntersectingObject(Jugador.class);
-        if (jugador != null) {
+            if (jugador != null && !jugador.pisaA(this)) {
             jugador.recibirImpacto(); 
         }
     }
@@ -42,5 +53,20 @@ public class Inimigo extends Entidade {
     @Override
     protected void morir() {
         getWorld().removeObject(this);
+    }
+    
+    // Lo llama la Piedra al acertar: el enemigo queda quieto e inofensivo un rato
+    public void aturdir() {
+        tiempoAturdido = 180;   // unos 3 segundos
+    }
+
+    public boolean estaAturdido() {
+        return tiempoAturdido > 0;
+    }
+    
+    // Lo llama el Jugador al caer sobre su cabeza. Devuelve true si el pisotón lo derrota
+    public boolean serPisado() {
+        morir();
+        return true;
     }
 }

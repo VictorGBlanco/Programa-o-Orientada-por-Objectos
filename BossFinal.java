@@ -58,7 +58,7 @@ public class BossFinal extends Inimigo {
         int fantasmasVivos = getWorld().getObjects(Fantasma.class).size();
         
         // 2. Si ya hay 3 o más fantasmas vivos, el jefe hace el rayo SÍ o SÍ para no agobiar.
-        if (fantasmasVivos >= 6) {
+        if (fantasmasVivos >= 4) {
             prepararRayo();
         } 
         // 3. Si hay pocos fantasmas, volvemos a tirar la moneda (50% de probabilidad)
@@ -72,20 +72,13 @@ public class BossFinal extends Inimigo {
             }
     
     private void invocarFantasmas() {
-        World mundo = getWorld();
-        
-        // Generamos coordenadas X aleatorias entre 100 y 700 (evitando los bordes de la pantalla)
-        int randomX1 = Greenfoot.getRandomNumber(600) + 100;
-        int randomX2 = Greenfoot.getRandomNumber(600) + 100;
-        
-        // Generamos coordenadas Y aleatorias entre 50 y 350 (para que no salgan dentro de la lava)
-        int randomY1 = Greenfoot.getRandomNumber(300) + 50;
-        int randomY2 = Greenfoot.getRandomNumber(300) + 50;
+        // Un solo esbirro por invocación, en la zona donde se puede pisar
+        int x = Greenfoot.getRandomNumber(350) + 250;   // entre 250 y 600
+        int y = Greenfoot.getRandomNumber(80) + 260;    // entre 260 y 340
 
-        mundo.addObject(new Fantasma(), randomX1, randomY1);
-        mundo.addObject(new Fantasma(), randomX2, randomY2);
-        
-        // Al terminar, le asignamos una nueva altura aleatoria para que flote hacia ella 
+        getWorld().addObject(new Fantasma(), x, y);
+
+        // Nueva altura aleatoria para que el jefe flote hacia ella
         targetY = yInicial + Greenfoot.getRandomNumber(300) - 150;
     }
 
@@ -115,5 +108,17 @@ public class BossFinal extends Inimigo {
         
         //cargamos el nuevo mundo de Victoria
         Greenfoot.setWorld(new Victoria());
+    }
+    
+    // El jefe es inmune a ser aturdido
+    @Override
+    public void aturdir() {
+        // no hace nada
+    }
+    
+    // El jefe no se puede derrotar de un pisotón
+    @Override
+    public boolean serPisado() {
+        return false;
     }
 }

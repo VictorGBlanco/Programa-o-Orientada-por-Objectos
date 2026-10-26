@@ -87,10 +87,10 @@ public class Nivel1 extends World {
 
     // Muestra vidas, monedas y llave de cada jugador arriba en pantalla
     private void actualizarMarcador() {
-        showText("ZIG  Vidas: " + zig.getVidas() + "  Monedas: " + zig.getMonedas()
-                 + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 20);
+        showText("ZIG  Vidas: " + zig.getVidas() + (zig.getTieneLlave() ? "  [Llave]" : ""), 150, 15);
+        showText("Monedas: " + zig.getMonedas() + "  Derrotados: " + zig.getEnemigosDerrotados(), 150, 35);
 
-        showText("ZAG  Vidas: " + zag.getVidas() + "  Monedas: " + zag.getMonedas()
-                 + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 20);
+        showText("ZAG  Vidas: " + zag.getVidas() + (zag.getTieneLlave() ? "  [Llave]" : ""), 650, 15);
+        showText("Monedas: " + zag.getMonedas() + "  Derrotados: " + zag.getEnemigosDerrotados(), 650, 35);
     }
 }

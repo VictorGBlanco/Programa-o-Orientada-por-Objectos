@@ -25,6 +25,10 @@ public class Fantasma extends Inimigo {
         
         if (jugadorTocando != null) {
             Jugador miJugador = (Jugador) jugadorTocando;
+            // Si el espía nos está pisando, no le hacemos daño
+            if (miJugador.pisaA(this)) {
+                return;
+            }
             
             //Le quita la vida 
             miJugador.recibirImpacto();
